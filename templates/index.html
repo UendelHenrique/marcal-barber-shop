@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ config.nome }} — Barbearia Profissional em Porto Velho</title>
+  <meta name="description" content="{{ config.slogan }}. Barbearia profissional em {{ config.cidade }}. Agende seu horário pelo WhatsApp.">
+  <meta name="keywords" content="barbearia, porto velho, corte masculino, barba, degradê, marçal barber shop">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Marçal Barber Shop" class="nav-logo-img">
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#depoimentos">Avaliações</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="/agendar" class="nav-cta" target="_blank">Agendar</a></li>
+      </ul>
+
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="{{ url_for('static', filename='images/hero-bg.jpg') }}" alt="Marçal Barber Shop" loading="eager">
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-accent">Bem-vindo à</span>
+      <h1 class="hero-title">Marçal <span>Barber Shop</span></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-slogan">{{ config.slogan }} ✂️💈</p>
+      <a href="/agendar" class="hero-cta" target="_blank">
+        <span class="material-symbols-outlined">calendar_month</span>
+        Agende seu Horário
+      </a>
+    </div>
+
+    <a href="#sobre" class="hero-scroll" aria-label="Rolar para baixo">
+      <span class="material-symbols-outlined">expand_more</span>
+    </a>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       ABOUT
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="section about" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image reveal">
+          <img src="{{ url_for('static', filename='images/gallery/perfil.jpg') }}" alt="Barbeiro profissional na Marçal Barber Shop" loading="lazy">
+        </div>
+
+        <div class="about-text reveal">
+          <span class="about-accent">Sobre nós</span>
+          <h2>A sua barbearia em <span>Porto Velho</span></h2>
+          <p>
+            Na <strong>Marçal Barber Shop</strong>, cada cliente é tratado com atenção e cuidado.
+            Nosso ambiente é pensado para que você se sinta em casa, com atendimento de qualidade
+            e profissionais experientes.
+          </p>
+          <p>
+            Trabalhamos com os melhores produtos do mercado para garantir
+            o corte perfeito, do clássico ao moderno. Aqui você sempre será
+            bem-vindo e bem atendido.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-number" data-count="632" data-suffix="+">0</span>
+              <span class="stat-label">Seguidores</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="1000" data-suffix="+">0</span>
+              <span class="stat-label">Cortes feitos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="5" data-suffix="★">0</span>
+              <span class="stat-label">Avaliação</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SERVICES
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="section services" id="servicos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Nossos Serviços</span>
+        <h2 class="section-title">O que oferecemos</h2>
+        <p class="section-subtitle">Serviços profissionais para você ficar no estilo</p>
+      </div>
+
+      <div class="services-grid">
+        {% for servico in config.servicos %}
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <span class="material-symbols-outlined">{{ servico.icone }}</span>
+          </div>
+          <h3>{{ servico.nome }}</h3>
+          <p>{{ servico.descricao }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       GALLERY
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="section gallery" id="galeria">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Galeria</span>
+        <h2 class="section-title">Nossos trabalhos</h2>
+        <p class="section-subtitle">Confira alguns dos nossos cortes e serviços</p>
+      </div>
+
+      <div class="gallery-grid">
+        {% for foto in config.galeria %}
+        <div class="gallery-item reveal">
+          <img src="{{ url_for('static', filename=foto.src) }}" alt="{{ foto.alt }}" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="material-symbols-outlined">zoom_in</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="section testimonials" id="depoimentos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Avaliações</span>
+        <h2 class="section-title">O que dizem nossos clientes</h2>
+        <p class="section-subtitle">A satisfação dos nossos clientes é o nosso maior orgulho</p>
+      </div>
+
+      <div class="testimonials-grid">
+        {% for dep in config.depoimentos %}
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            {% for i in range(dep.estrelas) %}
+            <span class="material-symbols-outlined">star</span>
+            {% endfor %}
+          </div>
+          <blockquote>{{ dep.texto }}</blockquote>
+          <p class="testimonial-author">{{ dep.nome }}</p>
+          <p class="testimonial-role">Cliente</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       LOCATION
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="section location" id="localizacao">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Localização</span>
+        <h2 class="section-title">Onde estamos</h2>
+        <p class="section-subtitle">Venha nos visitar!</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="location-map reveal">
+          <iframe
+            src="https://maps.google.com/maps?q=Av.+Imigrantes+5998,+Aponiã,+Porto+Velho,+RO,+Brasil&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização da Marçal Barber Shop">
+          </iframe>
+        </div>
+
+        <div class="location-info reveal">
+          <div class="info-item">
+            <div class="info-icon">
+              <span class="material-symbols-outlined">location_on</span>
+            </div>
+            <div>
+              <h4>Endereço</h4>
+              <p>{{ config.endereco }}<br>{{ config.cidade }}</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <span class="material-symbols-outlined">schedule</span>
+            </div>
+            <div>
+              <h4>Horário de Funcionamento</h4>
+              <p>{{ config.horario.dias }}<br>{{ config.horario.horas }}</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <span class="material-symbols-outlined">phone</span>
+            </div>
+            <div>
+              <h4>Telefone / WhatsApp</h4>
+              <p><a href="https://wa.me/{{ config.whatsapp_numero }}" target="_blank">{{ config.telefone }}</a></p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <span class="material-symbols-outlined">photo_camera</span>
+            </div>
+            <div>
+              <h4>Instagram</h4>
+              <p><a href="{{ config.instagram }}" target="_blank" rel="noopener">@marcalbarbershop</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <a href="#" class="footer-logo">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Marçal Barber Shop" class="footer-logo-img">
+        </a>
+
+        <div class="footer-social">
+          <a href="{{ config.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="https://wa.me/{{ config.whatsapp_numero }}" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 {{ config.nome }}. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       WHATSAPP FAB (Floating Action Button)
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <a href="https://wa.me/{{ config.whatsapp_numero }}?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Mar%C3%A7al%20Barber%20Shop.%20%F0%9F%92%88"
+     class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp" id="whatsapp-fab">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="whatsapp-tooltip">Agende pelo WhatsApp</span>
+  </a>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       LIGHTBOX
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fechar">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <img src="" alt="" id="lightbox-img">
+  </div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
